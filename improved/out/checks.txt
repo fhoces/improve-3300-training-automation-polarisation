@@ -1,0 +1,46 @@
+PASS	N of occupations in 1980	ours=258	target=258
+PASS	same occupations as the authors' regression file	ours=258	target=258
+PASS	variable ch_lh, largest gap by occupation (< 0.000005)	ours=0.00e+00	target=0
+PASS	variable lw, largest gap by occupation (< 0.000005)	ours=0.00e+00	target=0
+PASS	variable lw2, largest gap by occupation (< 0.000005)	ours=0.00e+00	target=0
+PASS	variable trainmons, largest gap by occupation (< 0.000005)	ours=0.00e+00	target=0
+PASS	variable trainmons2, largest gap by occupation (< 0.000005)	ours=0.00e+00	target=0
+PASS	variable complexity, largest gap by occupation (< 0.000005)	ours=0.00e+00	target=0
+PASS	variable rti, largest gap by occupation (< 0.000005)	ours=0.00e+00	target=0
+PASS	variable share_hours, largest gap by occupation (< 0.000005)	ours=0.00e+00	target=0
+PASS	variable trainintensive, largest gap by occupation (< 0.000005)	ours=0.00e+00	target=0
+PASS	variable complex_trainintensive, largest gap by occupation (< 0.000005)	ours=0.00e+00	target=0
+PASS	variable share_hours_2008, largest gap by occupation (< 0.000005)	ours=0.00e+00	target=0
+PASS	variable task_offshorability, largest gap by occupation (< 0.000005)	ours=0.00e+00	target=0
+PASS	MAIN Table 4 col (1) log wage coefficient rounds to printed	ours=-10.329923	target=-10.3
+PASS	MAIN Table 4 col (1) log wage s.e. rounds to printed	ours=2.692663	target=2.69
+PASS	MAIN Table 4 col (5) log wage coefficient rounds to printed	ours=-3.716900	target=-3.72
+PASS	MAIN Table 4 col (5) log wage s.e. rounds to printed	ours=3.399429	target=3.40
+PASS	N = 258 in all 19 regressions of Tables 3 and 4	ours=258	target=258
+PASS	Table 4, every printed cell rounds to printed digits	ours=119 of 119	target=119
+PASS	Table 3, every printed cell rounds to printed digits	ours=68 of 68	target=68
+PASS	log col (1) lw coefficient to the log's last digit	ours=-10.32992	target=-10.32992
+PASS	log col (1) lw s.e. to the log's last digit	ours=2.692663	target=2.692663
+PASS	log col (1) lw2 coefficient to the log's last digit	ours=0.8274661	target=.8274661
+PASS	log col (1) lw2 s.e. to the log's last digit	ours=0.2156116	target=.2156116
+PASS	log col (1) _cons coefficient to the log's last digit	ours=32.33794	target=32.33794
+PASS	log col (1) _cons s.e. to the log's last digit	ours=8.381631	target=8.381631
+PASS	log col (1) R-squared	ours=0.0385	target=0.0385
+PASS	log col (5) trainmons coefficient to the log's last digit	ours=-0.01782097	target=-.017821
+PASS	log col (5) trainmons s.e. to the log's last digit	ours=0.01175866	target=.0117587
+PASS	log col (5) trainmons2 coefficient to the log's last digit	ours=0.02041974	target=.0204197
+PASS	log col (5) trainmons2 s.e. to the log's last digit	ours=0.01182879	target=.0118288
+PASS	log col (5) complexity coefficient to the log's last digit	ours=0.1993429	target=.1993429
+PASS	log col (5) complexity s.e. to the log's last digit	ours=0.05019367	target=.0501937
+PASS	log col (5) lw coefficient to the log's last digit	ours=-3.7169	target=-3.7169
+PASS	log col (5) lw s.e. to the log's last digit	ours=3.399429	target=3.399429
+PASS	log col (5) lw2 coefficient to the log's last digit	ours=0.2943312	target=.2943312
+PASS	log col (5) lw2 s.e. to the log's last digit	ours=0.2723446	target=.2723446
+PASS	log col (5) _cons coefficient to the log's last digit	ours=12.18266	target=12.18266
+PASS	log col (5) _cons s.e. to the log's last digit	ours=10.52406	target=10.52406
+PASS	log col (5) R-squared	ours=0.1329	target=0.1329
+PASS	MUST FAIL: unweighted OLS does not pass the main gate	ours=-8.635 (2.847); -3.963 (3.372)	target=gate fails
+PASS	MUST FAIL: classical standard errors does not pass the main gate	ours=-10.330 (3.232); -3.717 (3.574)	target=gate fails
+PASS	MUST FAIL: HC0 standard errors does not pass the main gate	ours=-10.330 (2.677); -3.717 (3.360)	target=gate fails
+PASS	MUST FAIL: outcome = change in hours share does not pass the main gate	ours=-5.623 (6.106); -0.104 (8.493)	target=gate fails
+PASS	MUST FAIL: planted error (one occupation's 1980 hours doubled) is caught by the intermediate check	ours=0.693	target=>= 0.000005

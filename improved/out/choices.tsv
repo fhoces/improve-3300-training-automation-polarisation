@@ -1,0 +1,14 @@
+choice	option_taken	place_in_paper_or_code	moves_main_number
+sample	all 258 occupations (three-digit, occ1990ddgg), no drop	notes to Table 3 (258 observations, whole economy without the military); prep_census_tasks.do	no (no other sample given)
+merge key	occ1990ddgg and year; the do-file writes "occ", a Stata abbreviation of occ1990ddgg	prep_census_tasks.do	no
+task file rows	dot_tasks rows with all==1 (whole workforce), not the rows for women or men	prep_census_tasks.do	yes if changed
+outcome	change in log hours worked, 2008 minus 1980, by occupation	notes to Tables 3 and 4; prep_census_tasks.do	yes (a change in hours shares fails the match)
+log wage	1980 mean log real weekly wage of the occupation (log_real_wkwage), and its square	Section 4 text (following Goos and Manning, 2007); prep_census_tasks.do	yes
+training squared	training months squared divided by 100	prep_census_tasks.do	no (rescaling only)
+complexity	standardized by its weighted mean and standard deviation (weights: 1980 hours shares; Stata analytic weights, divisor N-1)	Section 3 of the paper; prep_census_tasks.do	no (rescaling does not move the log wage coefficient)
+routine index	abstract and manual scores floored at their weighted 10th percentile, then log routine minus log abstract minus log manual, standardized	prep_census_tasks.do; Autor and Dorn (2013)	no for columns 1 and 5 (not in them)
+weights	1980 share of economy-wide hours, analytic weights	notes to Table 3; global "weights" in the launcher	yes (unweighted fails the match)
+standard errors	robust, Stata HC1 (factor n/(n-k))	notes to Table 3 ("robust standard errors"); reg_main.do ", r"	yes (classical and HC0 fail the match)
+p-values	joint Wald F test of the two training terms or the two wage terms, robust variance	notes to Table 3; reg_main.do (testparm)	no
+precision	generated variables stored in single precision (float32) as Stata does; regressions in double	Stata default for gen	no (gaps with the authors' file are zero)
+smoothing	the lowess smoothing program is not used: it enters Figures, not Table 4	program_smoothreg.do; graphs	no

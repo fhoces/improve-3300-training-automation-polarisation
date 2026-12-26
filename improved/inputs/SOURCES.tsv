@@ -1,0 +1,10 @@
+file	public_address	date	sha256
+ueaa044_Replication_Package.zip	https://academic.oup.com/ej/article/130/631/2249/5831197 (supplementary data: ueaa044_Replication_Package.zip)	2026-12-24	326adbd27c3e6a9293657b06d7b7e7dbbda5eddc0388b85bc4e73e93b8f7a965
+census_cells_all.dta	inside the zip: analysis/input/census_cells_all.dta	2026-12-24	bbc00673b0b1e883b6601599d8654f4da3aa09fd17ca1efe3ad514e6c8c147ef
+dot_tasks.dta	inside the zip: analysis/input/dot_tasks.dta	2026-12-24	2c235e3bbf5465384a09cf7e4f3a0538785a19f712938e4ea107c52262089ef2
+ddtasks_alm_offshore.dta	inside the zip: analysis/input/ddtasks_alm_offshore.dta	2026-12-24	ca9de7e88f846d7bef8053a9d608740ecd2002750e70856f3ad70b093f22fc51
+targets/census_cells_tasks_all.dta	inside the zip: analysis/temp/census_cells_tasks_all.dta (authors' result, used only as a target)	2026-12-24	faee3391b310490bafb3018fd15eafba80b0ee4a87d48a8eedc907d36a12268f
+targets/census_cells_tasks_all.csv	inside the zip: analysis/output/census_cells_tasks_all.csv (authors' result, used only as a target)	2026-12-24	37b6fdfd417ce19c1334b09a5d2699478c31e00f2e816462d1129f5a3dc69c62
+targets/reg_main_wage.tex	inside the zip: analysis/output/reg_main_wage.tex (authors' result, used only as a target)	2026-12-24	ecbfb1c84240d7e86cad65e53025f5244f429681f21651132f4a5bdbd0eee3a4
+targets/reg_main_nowage.tex	inside the zip: analysis/output/reg_main_nowage.tex (authors' result, used only as a target)	2026-12-24	85cbd5fcb57bf9d9890e8d94d8f82301b2cb2940808845bf8f9910203c2e2f32
+targets/launcher_trainautopol_analysis.log	inside the zip: analysis/code/launcher_trainautopol_analysis.log (authors' result, used only as a target)	2026-12-24	665086e7e0124431b49c98d97c7506c4abcade382531300f16bb3cbb25ee9790

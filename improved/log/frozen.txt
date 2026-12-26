@@ -1,0 +1,71 @@
+Frozen choices, study 3300, "Training Requirements, Automation, and Job Polarisation", Feng and Graetz, Economic Journal 130(631), 2020
+Written 2026-12-26 12:43 PST (clock: `date` gave Sat Dec 26 12:41:36 PST 2026 just before), before any number of ours was computed.
+
+MAIN NUMBER AND ITS PLACE
+- Table 4 of the paper (page 2267-2268), "Task Attributes, Wages, and Growth in Hours Worked between 1980 and 2008".
+  Column (1): change in log hours on log wage and log wage squared. Log wage coefficient -10.3, standard error (2.69).
+  Column (5): same plus training time in months, training time squared and complexity. Log wage coefficient -3.72, standard error (3.40).
+  The text (page 2267) says wages have very little predictive power once the quadratic in training and complexity enter, "as seen in column (5)".
+- In the authors' code this table is reg_main.do, case "wage": column (1) is the last regression `reg ch_lh lw lw2`, column (5) is
+  `reg ch_lh trainmons trainmons2 complexity lw lw2`. The authors' file reg_main_wage.tex has an extra empty first column (extracols(1)),
+  so its printed column (1) is the second cell of each row.
+
+MATCH RULE
+- Main: both log wage coefficients round to the printed digits (-10.3 and -3.72) AND their robust standard errors round to the printed digits (2.69 and 3.40).
+- Secondary (reported, not the gate): every cell of Table 4 (all ten columns: coefficients, standard errors, p-values, R2) rounded to the digits printed
+  in the authors' reg_main_wage.tex; every cell of Table 3 likewise against reg_main_nowage.tex; N = 258 in every regression.
+
+INPUTS (all from the replication package on the journal page, sha256 in inputs/SOURCES.tsv)
+- analysis/input/census_cells_all.dta: 258 occupations (occ1990ddgg) x years 1980 and 2008; hours, share_hours, log_real_wkwage. These cells were built
+  by the authors from IPUMS census 1980 and ACS 2008 microdata: they are the authors' processed data (level 6 at most on this path).
+- analysis/input/dot_tasks.dta: training time (trainmons) and complexity by occupation, 1980, three rows per occupation (all, female, ...); rows with all==1 are used.
+- analysis/input/ddtasks_alm_offshore.dta: routine, abstract, manual and offshorability task scores (needed only for the routine index, columns 3, 6 to 10).
+- analysis/input/onet_tasks.dta: 2008 training (only for the training-change table, not Table 4).
+
+CHOICES (each with where it comes from)
+1. Sample: all 258 occupations of census_cells_all in 1980; no drop. The merge key is occ1990ddgg and year (the do-file writes `occ`, a Stata abbreviation
+   that resolves to occ1990ddgg, the only variable starting with "occ"). The do-file asserts every 1980 row merges with dot_tasks (all==1) and with ddtasks.
+   If a 1980 row fails to merge, we stop.
+2. Outcome ch_lh = log(hours in 2008) - log(hours in 1980), per occupation (prep_census_tasks.do, `by occ: gen ch_lh = log(hours[2])-log(hours[1])`
+   after sorting by occ and year). Stored as single precision (Stata `gen` makes a float).
+3. lw = log_real_wkwage of 1980 (float); lw2 = log_real_wkwage^2 computed in double and stored as float.
+4. trainmons = dot_tasks trainmons (all==1), 1980; trainmons2 = trainmons^2/100 stored as float.
+5. complexity standardized: (x - mean)/sd, mean and sd from Stata `summarize [w=share_hours]` (analytic weights: weights rescaled to sum to N,
+   sd with divisor N-1). Same for task_abstract, task_routine, task_manual, rti, task_offshorability. Stored as float.
+   Before rti: task_abstract and task_manual below their weighted 10th percentile (Stata `summarize, detail` with aweights) are set to that percentile;
+   rti = log(task_routine) - log(task_abstract) - log(task_manual). The rescaling of a regressor does not move the log wage coefficient.
+6. Weights: share_hours of 1980 (global $weights in the launcher), as analytic weights (`[w=]` with `regress` is treated as aweight). Weighted least squares.
+7. Standard errors: robust, Stata `, r` = HC1 (sandwich with n/(n-k) factor), with the weights in the sandwich as Stata does for aweights.
+8. p-values in the table: Wald test of joint significance (`testparm`, F test with robust variance, df n-k).
+9. Single precision: every generated variable is stored as float32 as Stata does; the regression itself is computed in double (as Stata does).
+   "Agree at five decimals" means less than 0.000005 apart.
+10. The smoothing program (program_smoothreg.do, lowess) and the bubble graph do not enter Table 4: not used.
+11. Industry shares, education, other subsamples (wmn, men, ...): not used for Table 4.
+
+FREE INTERMEDIATE TARGETS (named before any run)
+- analysis/temp/census_cells_tasks_all.dta (and its csv copy analysis/output/census_cells_tasks_all.csv): the authors' regression file. Our
+  ch_lh, lw, lw2, trainmons, trainmons2, complexity, rti, share_hours must agree occupation by occupation (less than 0.000005 apart, or equal as floats).
+- analysis/code/launcher_trainautopol_analysis.log: the full Stata output of the 28 regressions of reg_main.do (in the order nowage 1-9, wage 1-9,
+  trainch 1-9, then `reg ch_lh lw lw2`). Our coefficients and standard errors for Table 4 columns (1) and (5) must agree with the log's printed
+  digits (the log prints about 7 significant digits).
+- analysis/output/reg_main_wage.tex and reg_main_nowage.tex: the authors' tables (same as Tables 4 and 3 of the paper).
+
+TESTS THAT MUST FAIL (each run as a variant; each must NOT pass the match rule)
+- Unweighted OLS for columns (1) and (5).
+- Classical (non-robust) standard errors, and HC0 without the n/(n-k) factor: the standard errors must not both round to 2.69 and 3.40.
+- Outcome from 2008 minus 1980 hours shares instead of log hours.
+- A planted error: one occupation's 1980 hours multiplied by 2: the intermediate check against the authors' file must fail.
+
+WHAT I HAD ALREADY SEEN OF THE RESULT
+- The printed Table 4 in the paper and the authors' reg_main_wage.tex (the same numbers). The list of regressions in the log and that each has
+  "Number of obs = 258". I have not looked at the log's coefficients nor at the values in the authors' temp file.
+
+LEVEL
+- Published level 4 (Stata, paid software). This path runs from the authors' processed occupation cells: a match is level 6. The study is about
+  automation (its own technology), which carries the level under the rule for older studies.
+- The package also holds the raw IPUMS extracts (1980 census, 2008 ACS) and the DOT file with the authors' build code. A path to 7 from those is
+  not attempted in this build unless budget remains; if tried, it will get its own frozen lines below.
+
+Added 2026-12-26 12:45 PST (after the run): the line above under LEVEL is right that the package holds the raw extracts and the build code.
+An earlier listing of the package had skipped three lines, and for a while I believed the build launcher was missing. It is present
+(build/code/launcher_trainautopol_build.do, with its log). No choice above changed. The path to 7 was not attempted in this build.
