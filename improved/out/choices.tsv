@@ -12,3 +12,13 @@ standard errors	robust, Stata HC1 (factor n/(n-k))	notes to Table 3 ("robust sta
 p-values	joint Wald F test of the two training terms or the two wage terms, robust variance	notes to Table 3; reg_main.do (testparm)	no
 precision	generated variables stored in single precision (float32) as Stata does; regressions in double	Stata default for gen	no (gaps with the authors' file are zero)
 smoothing	the lowess smoothing program is not used: it enters Figures, not Table 4	program_smoothreg.do; graphs	no
+tier 2: weeks worked in 2008	wkswork1_imp, the midpoints of the intervals of wkswork2 (7, 20, 33, 43.5, 48.5, 51); "wkswork1" in the later steps is a Stata abbreviation of it	program_uscensusworktime.do; usa_00039.do has no wkswork1	yes (2008 hours and wages)
+tier 2: worker sample for hours	age 17 to 65, worked last year, not unpaid family worker, not in institutional group quarters	program_uscensusworktime.do	yes (hours cells)
+tier 2: wage sample	wage and salary workers (class codes 0, 20 to 28) with hours, weeks and wage income not zero; not restricted to the worker sample	program_uscensuswages.do, program_uscensuscells.do	yes (wage cells)
+tier 2: wage cap and floor	hourly wage capped at 1.5 times the income top code over 35 hours and 50 weeks; floored at the weighted 1st percentile in the worker sample	program_uscensuswages.do	yes (wage cells)
+tier 2: wage of a cell	mean log real weekly wage, frequency weights int(1000 x labour supply weight), PCE deflator 42.118 (1980) and 109.031 (2008)	program_uscensuscells.do, clean_us_census.do	yes (log wage)
+tier 2: hours of a cell	sum of weeks x usual hours with the person weights, worker sample; share of all hours x 100	program_uscensuscells.do	yes (outcome and weights)
+tier 2: occupations	Dorn's occ1990dd from the year blocks of the authors' crosswalk code, then the authors' grouping file (occ1990ddgg); persons without a group left out	xwalk_occ-occ1990dd.do, xwalk_occ1990dd-occ1990ddgg.do	yes
+tier 2: training time	job zone from SVP of the third edition DOT (V077 of ICPSR 7845), months 1.5, 7.5, 18, 36, 90; a record with a blank SVP (the codebook: no information; 7,003 records) gets zone 5, as Stata treats a missing value as larger than any number	clean_dot.do	yes (see out/tier2/diagnostic_svp.txt)
+tier 2: complexity	temperaments D, F, I, J, P add 1; M, R, T subtract 1; S, V add 0; mean by occupation with the DOT weights int(V029 x 100)	clean_dot.do, clean_dot_tasks.do	yes (column 5)
+tier 2: imputation of missing labour supply weights	not translated: the authors' log shows no missing weight in the worker sample in either year; our run stops if one appears	program_uscensusworktime.do	no

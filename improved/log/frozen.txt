@@ -69,3 +69,90 @@ LEVEL
 Added 2026-12-26 12:45 PST (after the run): the line above under LEVEL is right that the package holds the raw extracts and the build code.
 An earlier listing of the package had skipped three lines, and for a while I believed the build launcher was missing. It is present
 (build/code/launcher_trainautopol_build.do, with its log). No choice above changed. The path to 7 was not attempted in this build.
+
+Tier 2: from the raw files
+Written 2026-12-26 13:20 PST (clock: `date` gave Sat Dec 26 13:12:17 PST 2026 while reading the build code), before any number of tier 2 was computed.
+The lines above stay as they are. Tier 2 builds the inputs of Table 4 from the raw files in the same package, with a Python translation of the
+authors' build code (build/code), then runs the tier 1 Table 4 step (code/build.py, unchanged) on our cells.
+
+WHAT HAD ALREADY BEEN SEEN
+- The build code and the authors' build log (launcher_trainautopol_build.log): its counts, the printed 1st percentiles of the hourly wage, the merge tables.
+  The column types (not the values) of census_cells_all.dta, dot_tasks.dta and ddtasks_alm_offshore.dta. The tier 1 result above. No value of any cell file.
+
+INPUTS (all read in memory from the package zip, sha256 in inputs/SOURCES.tsv; nothing of the authors is extracted to disk)
+- build/input/usa_00037.dat: IPUMS USA, 1980 census 5 percent sample, fixed width, 134 characters a record; columns from build/code/usa_00037.do (read from that file).
+- build/input/usa_00039.dat: IPUMS USA, 2008 ACS, fixed width, 139 characters; columns from build/code/usa_00039.do.
+- build/input/07845-0001-Data.dta: ICPSR 7845, April 1971 CPS with Dictionary of Occupational Titles (4th ed.) codes: raw public data.
+- Crosswalks taken as published: build/code/xwalk_occ-occ1990dd.do (the year blocks are parsed from the file and run in order, never typed),
+  build/input/occ1970_occ1990dd.dta (David Dorn), build/input/occ1990dd-occ1990ddgg.dta (the authors' grouping of occupations).
+- Values from another paper, taken as published: build/input/occ1990dd_task_alm.dta and occ1990dd_task_offshore.dta (Autor and Dorn task scores).
+  They enter only the routine index (Table 4 columns 3, 6 to 10), not columns (1) and (5). ddtasks_alm_offshore is rebuilt from them with
+  clean_ddtasks.do (unweighted mean by occ1990ddgg); no raw source of these scores is in the package.
+- Not rebuilt (not used by Table 4): the adjusted wage log_real_wkwage_occ_adjust (areg), education, industry shares, the subsample cells,
+  the female and male rows of dot_tasks, O*NET.
+
+TRANSLATION CHOICES (each from the authors' code; Stata behaviour stated where it matters)
+1. Reading: each needed field is cut from its columns; a field with a non-digit character stops the run. perwt = field/100 stored as float32.
+   Stata `byte` holds at most 100: any byte field above 100 would turn missing in Stata; we count them and stop if any (none expected).
+2. occ1990dd = occ1990 if occ1990 < 900, else missing; then the `replace` lines of the year block (1980 or 2008) in file order. Stata's missing
+   is larger than any number: a comparison with a missing value is false for ==, true for >=. Then merge with the grouping file (m:1, keep master).
+3. 2008: the extract has no wkswork1. `uscensusworktime` creates wkswork1_imp from wkswork2 (7, 20, 33, 43.5, 48.5, 51; missing for code 0).
+   Every later use of `wkswork1` is a Stata abbreviation that resolves to wkswork1_imp (the only variable starting with "wkswork1"). In 1980
+   wkswork1 exists and is used as it is.
+4. worksample = age 17 to 65, workedyr == 3, classwkrd != 29, and (gqtyped < 100 or gqtyped >= 500).
+5. lswt = perwt*(uhrswork/35)*(wkswork1/50), float32. The imputation of a missing lswt in worksample: the log shows 0 changes in both years;
+   we count missing lswt in worksample and stop if any (gate) instead of translating the two imputation passes.
+6. earnsample = classwkrd in (0, 20 to 28); set to 0 if uhrswork == 0, weeks == 0 or incwage == 0 (weeks missing is not 0). Then incwage = .
+   if incwage == 999999. hrwage = incwage/(uhrswork*weeks) float32; above maxwg = 1.5*topcode/(35*50) set to float32(maxwg) (topcode 75000
+   in 1980, 200000 in 2008); missing if earnsample == 0. minwg = weighted 1st percentile of hrwage in worksample, aweights perwt, Stata's rule
+   (P = W*p/100; first i with cumulative weight >= P; the mean of x_i and x_i+1 if equal). hrwage below minwg set to minwg.
+   wkwage = hrwage*uhrswork; real_wkwage = wkwage*100/pce (pce 42.118 in 1980, 109.031 in 2008); log_real_wkwage = log(real_wkwage);
+   each stored as float32, each step computed in double from the stored float32 value, as Stata does.
+7. Cells (program_uscensuscells.do), persons with occ1990ddgg not missing: hours = wkswork1*uhrswork (float32); hours of the cell = sum over
+   worksample of perwt*hours (double); share_hours = hours/total*100 (float32). log_real_wkwage of the cell = mean over earnsample with
+   frequency weights int(1000*lswt) (computed in double from float32 lswt, truncated), missing values left out, stored as float32. A person
+   with weight 0 adds nothing. Both collapses must give the same occupations (checkmerge): stop if not.
+8. DOT (clean_dot.do, clean_dot_tasks.do): wt = int(V029*100) from the float32 V029; svp = V077; job zone 1 if svp < 4, 2 if 4 to 6, 3 if 6 to 7,
+   4 if 7 to 8, 5 if svp >= 8. A missing svp is ">= 8" in Stata, so it gets zone 5 and trainmons 90; we do as Stata did.
+   trainmons = 1.5, 7.5, 18, 36, 90 by zone. complexity = sum over the temperament letters found in V097 to V101: D, F, I, J, P add 1;
+   M, R, T subtract 1; S, V add 0. occ70 = V018 merged m:1 with occ1970_occ1990dd (every record must match), occ1990dd = 479 if occ70 == 823,
+   then the grouping file. Cell = mean by occ1990ddgg with aweights wt (records with wt 0 add nothing), float32; all = 1, year = 1980.
+9. Table 4: code/build.py of tier 1, unchanged, on our three files written to out/private/cells/.
+10. Single precision as in tier 1: "agree" for a float32 variable means less than 0.000005 apart.
+
+MATCH RULE
+- Main (as tier 1): Table 4, log wage coefficient and its robust standard error in column (1) and column (5) round to the printed digits:
+  -10.3 (2.69) and -3.72 (3.40). N = 258.
+- Cells against the authors' files (reported, and a gate for level 7 as "the cells agree"): for each of the 258 occupations and both years,
+  hours equal to the authors' (relative gap below 1e-9), share_hours and log_real_wkwage less than 0.000005 apart; trainmons and complexity
+  (dot_tasks, all == 1) less than 0.000005 apart; ddtasks task scores less than 0.000005 apart. We report how many agree and the largest gap.
+- Secondary: all 119 printed cells of Table 4 and 68 of Table 3, as in tier 1.
+
+FREE INTERMEDIATE TARGETS (all in the package, named before any run)
+- launcher_trainautopol_build.log counts, 1980 then 2008: records 11,343,120 and 3,000,657; worksample 5,411,301 and 1,504,132;
+  missing lswt in worksample 0 and 0; earnsample set to 0: 5,591,275 and 1,373,584; incwage set to missing (999999): 2,800,732 and 607,166;
+  hrwage missing when generated: 5,635,067 and 1,394,637; hrwage capped: 18,575 and 9,301; hrwage set missing (earnsample 0): 522,064 and
+  175,425; hrwage in worksample N 4,964,010 and 1,351,933, sum of weights 99,280,200 and 141,816,314; 1st percentile .55740738 and 2.2549019;
+  floor replacements 57,557 and 16,076; persons without occ1990ddgg 5,011,610 and 1,222,074 (2008: 7 rows of the grouping file unused).
+  DOT: 60,441 records; temperament counts D 11,167, F 855, I 6,132, J 17,659, M 17,733, P 25,601, R 12,545, T 23,346; job zones 1 to 5:
+  16,771, 10,082, 8,501, 11,495, 13,592; all 60,441 records match the 1970 crosswalk and the grouping file.
+- analysis/input/census_cells_all.dta, dot_tasks.dta, ddtasks_alm_offshore.dta (the cells of tier 1), and the tier 1 targets.
+
+TESTS THAT MUST FAIL (variants of our build; each must fail the check named)
+- Hours summed over everyone with an occupation, not only worksample: the hours cell check fails.
+- A missing svp left missing (not zone 5): the trainmons cell check fails.
+- No floor at the 1st percentile: the log wage cell check fails.
+- A planted error: one occupation's 1980 hours doubled in our cells: the hours cell check fails.
+- Unweighted regression on our cells: the main gate fails.
+
+LEVEL
+- If the main gate passes and the cells agree: level 7 (every input of the main number built from raw public files: IPUMS census and ACS
+  microdata with the Census Bureau's person weights, the ICPSR DOT file; only crosswalks taken as published; the task scores of other
+  authors do not enter columns (1) and (5)). Precedent filed at 7 with ACS microdata: study 271. If the gate passes and a cell misses: 7 with
+  the gaps stated, if the gaps are explained by a documented choice; otherwise 6. If the gate misses: stays at 6 (tier 1).
+
+MEMORY AND CLOCK
+- The extracts are read from the zip in chunks; only the needed fields are kept in compact types (under 3 GB). Budget about 3 to 5 dollars.
+Added 2026-12-26 13:17 PST (after the first run of tier 2): one gate of the build log missed, 2008 hrwage capped, ours 9,401 against 9,301.
+Stata counts as "real changes" only values that change; 100 hourly wages already equalled the float32 value of the cap. The count now leaves
+those out, as Stata does. This changes a diagnostic count only: no value of any person or cell moved, and every other gate and check had passed.

@@ -1,0 +1,50 @@
+part	gate	ours	authors_log	result
+1980	records	11343120.0	11343120.0	PASS
+1980	persons without occ1990ddgg	5011610.0	5011610.0	PASS
+1980	rows of the grouping file unused	0.0	0.0	PASS
+1980	worksample	5411301.0	5411301.0	PASS
+1980	missing lswt in worksample	0.0		
+1980	earnsample set to 0	5591275.0	5591275.0	PASS
+1980	incwage 999999 set to missing	2800732.0	2800732.0	PASS
+1980	hrwage missing when generated	5635067.0	5635067.0	PASS
+1980	hrwage capped	18575.0	18575.0	PASS
+1980	hrwage set missing (earnsample 0)	522064.0	522064.0	PASS
+1980	hrwage in worksample, N	4964010.0	4964010.0	PASS
+1980	hrwage in worksample, sum of weights	99280200.0	99280200.0	PASS
+1980	hrwage 1st percentile	0.5574073791503906	.55740738	PASS
+1980	floor replacements	57557.0	57557.0	PASS
+1980	persons with occ1990ddgg	6331510.0		
+2008	records	3000657.0	3000657.0	PASS
+2008	persons without occ1990ddgg	1222074.0	1222074.0	PASS
+2008	rows of the grouping file unused	7.0	7.0	PASS
+2008	worksample	1504132.0	1504132.0	PASS
+2008	missing lswt in worksample	0.0		
+2008	earnsample set to 0	1373584.0	1373584.0	PASS
+2008	incwage 999999 set to missing	607166.0	607166.0	PASS
+2008	hrwage missing when generated	1394637.0	1394637.0	PASS
+2008	hrwage capped	9301.0	9301.0	PASS
+2008	hrwage set missing (earnsample 0)	175425.0	175425.0	PASS
+2008	hrwage in worksample, N	1351933.0	1351933.0	PASS
+2008	hrwage in worksample, sum of weights	141816314.0	141816314.0	PASS
+2008	hrwage 1st percentile	2.254901885986328	2.2549019	PASS
+2008	floor replacements	16076.0	16076.0	PASS
+2008	persons with occ1990ddgg	1778583.0		
+DOT	records	60441.0	60441.0	PASS
+DOT	svp missing	7003.0		
+DOT	job zone 1	16771.0	16771.0	PASS
+DOT	job zone 2	10082.0	10082.0	PASS
+DOT	job zone 3	8501.0	8501.0	PASS
+DOT	job zone 4	11495.0	11495.0	PASS
+DOT	job zone 5	13592.0	13592.0	PASS
+DOT	complexity changed, letter D	11167.0	11167.0	PASS
+DOT	complexity changed, letter F	855.0	855.0	PASS
+DOT	complexity changed, letter I	6132.0	6132.0	PASS
+DOT	complexity changed, letter J	17659.0	17659.0	PASS
+DOT	complexity changed, letter M	17733.0	17733.0	PASS
+DOT	complexity changed, letter P	25601.0	25601.0	PASS
+DOT	complexity changed, letter R	12545.0	12545.0	PASS
+DOT	complexity changed, letter S	0.0	0.0	PASS
+DOT	complexity changed, letter T	23346.0	23346.0	PASS
+DOT	complexity changed, letter V	0.0	0.0	PASS
+DOT	records without a 1970 crosswalk match	0.0	0.0	PASS
+DOT	records without occ1990ddgg	0.0	0.0	PASS

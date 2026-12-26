@@ -1,0 +1,3 @@
+DIAGNOSTIC (not part of the match; marked as such). 7,003 of the 60,441 DOT records have no SVP value. The authors' code places them in job zone 5
+(90 months of training), because Stata treats a missing value as larger than any number. With those records left out of the training mean instead:
+Table 4 col (1) log wage -10.3299 (2.6927) (does not use training); col (5) log wage -3.9223 (3.1440); col (5) training -0.00721 (0.00993), training squared 0.01349 (0.01037).

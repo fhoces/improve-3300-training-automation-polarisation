@@ -3,8 +3,22 @@ ueaa044_Replication_Package.zip	https://academic.oup.com/ej/article/130/631/2249
 census_cells_all.dta	inside the zip: analysis/input/census_cells_all.dta	2026-12-24	bbc00673b0b1e883b6601599d8654f4da3aa09fd17ca1efe3ad514e6c8c147ef
 dot_tasks.dta	inside the zip: analysis/input/dot_tasks.dta	2026-12-24	2c235e3bbf5465384a09cf7e4f3a0538785a19f712938e4ea107c52262089ef2
 ddtasks_alm_offshore.dta	inside the zip: analysis/input/ddtasks_alm_offshore.dta	2026-12-24	ca9de7e88f846d7bef8053a9d608740ecd2002750e70856f3ad70b093f22fc51
+onet_tasks.dta	inside the zip: analysis/input/onet_tasks.dta	2026-12-24	9800216045a22d8ae3427cb4e9dbdb5de68e309cbfc9e33a705b76ea7bb24758
 targets/census_cells_tasks_all.dta	inside the zip: analysis/temp/census_cells_tasks_all.dta (authors' result, used only as a target)	2026-12-24	faee3391b310490bafb3018fd15eafba80b0ee4a87d48a8eedc907d36a12268f
 targets/census_cells_tasks_all.csv	inside the zip: analysis/output/census_cells_tasks_all.csv (authors' result, used only as a target)	2026-12-24	37b6fdfd417ce19c1334b09a5d2699478c31e00f2e816462d1129f5a3dc69c62
 targets/reg_main_wage.tex	inside the zip: analysis/output/reg_main_wage.tex (authors' result, used only as a target)	2026-12-24	ecbfb1c84240d7e86cad65e53025f5244f429681f21651132f4a5bdbd0eee3a4
 targets/reg_main_nowage.tex	inside the zip: analysis/output/reg_main_nowage.tex (authors' result, used only as a target)	2026-12-24	85cbd5fcb57bf9d9890e8d94d8f82301b2cb2940808845bf8f9910203c2e2f32
 targets/launcher_trainautopol_analysis.log	inside the zip: analysis/code/launcher_trainautopol_analysis.log (authors' result, used only as a target)	2026-12-24	665086e7e0124431b49c98d97c7506c4abcade382531300f16bb3cbb25ee9790
+tier 2: usa_00037.dat	inside the zip: build/input/usa_00037.dat (read in memory by code/tier2, not extracted)	2026-12-24	fe28df79096bf8a9405d79dcaa2d883dd4704cb156c01fc124673f9df09a247c
+tier 2: usa_00039.dat	inside the zip: build/input/usa_00039.dat (read in memory by code/tier2, not extracted)	2026-12-24	ec3ade7f7270cfe371152031cf4c2cb57c001a66844ebf20c7dd6ef611b083a0
+tier 2: usa_00037.do	inside the zip: build/code/usa_00037.do (read in memory by code/tier2, not extracted)	2026-12-24	3c1c97e3c271766461f82cff34d9c9f12ee6f42e34c58c7ded2238e0c14181bc
+tier 2: usa_00039.do	inside the zip: build/code/usa_00039.do (read in memory by code/tier2, not extracted)	2026-12-24	4fd990ad976105837c6854f5b537f77c56821f0b73b58ee30ff8d98887fed50d
+tier 2: 07845-0001-Data.dta	inside the zip: build/input/07845-0001-Data.dta (read in memory by code/tier2, not extracted)	2026-12-24	baf43145d0cfb7382a06227498ff40b6aa1fc1b47032069a2e627f0014415033
+tier 2: xwalk_occ-occ1990dd.do	inside the zip: build/code/xwalk_occ-occ1990dd.do (read in memory by code/tier2, not extracted)	2026-12-24	a81a1a738be93afba8fa22d7c3096181350deee9eca4d21a2cfc0510d41af017
+tier 2: occ1970_occ1990dd.dta	inside the zip: build/input/occ1970_occ1990dd.dta (read in memory by code/tier2, not extracted)	2026-12-24	adf5f2147cda5e581af759e34a40535376197ca2b706d41a0f115f77e7c272d3
+tier 2: occ1990dd-occ1990ddgg.dta	inside the zip: build/input/occ1990dd-occ1990ddgg.dta (read in memory by code/tier2, not extracted)	2026-12-24	b89f2a8364099eceb05c53ee11000f9564265a6b482a3a9a2fdfda9a116ef296
+tier 2: occ1990dd_task_alm.dta	inside the zip: build/input/occ1990dd_task_alm.dta (read in memory by code/tier2, not extracted)	2026-12-24	dd03d1c717c5436f8e52f86a6b7d6e6a519b511b71d6d577adfd474e60edf340
+tier 2: occ1990dd_task_offshore.dta	inside the zip: build/input/occ1990dd_task_offshore.dta (read in memory by code/tier2, not extracted)	2026-12-24	467315261fb85aba08477123580d4280fe285e0b6b3d76ae2f05c83ac75c560d
+tier 2: launcher_trainautopol_build.log	inside the zip: build/code/launcher_trainautopol_build.log (authors' build log, used only as a target)	2026-12-24	391270d80da859aa734e39b0d3c816e70c917b0379e05c12e0f8c50d39aefe1c
+tier 2: reg_main_wage.tex	inside the zip: analysis/output/reg_main_wage.tex (authors' result, used only as a target)	2026-12-24	ecbfb1c84240d7e86cad65e53025f5244f429681f21651132f4a5bdbd0eee3a4
+tier 2: reg_main_nowage.tex	inside the zip: analysis/output/reg_main_nowage.tex (authors' result, used only as a target)	2026-12-24	85cbd5fcb57bf9d9890e8d94d8f82301b2cb2940808845bf8f9910203c2e2f32

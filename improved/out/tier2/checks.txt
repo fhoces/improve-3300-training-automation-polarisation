@@ -1,0 +1,94 @@
+PASS	build log gate, 1980: records	ours=11343120	target=11343120.0
+PASS	build log gate, 1980: persons without occ1990ddgg	ours=5011610	target=5011610.0
+PASS	build log gate, 1980: rows of the grouping file unused	ours=0	target=0.0
+PASS	build log gate, 1980: worksample	ours=5411301	target=5411301.0
+PASS	build log gate, 1980: earnsample set to 0	ours=5591275	target=5591275.0
+PASS	build log gate, 1980: incwage 999999 set to missing	ours=2800732	target=2800732.0
+PASS	build log gate, 1980: hrwage missing when generated	ours=5635067	target=5635067.0
+PASS	build log gate, 1980: hrwage capped	ours=18575	target=18575.0
+PASS	build log gate, 1980: hrwage set missing (earnsample 0)	ours=522064	target=522064.0
+PASS	build log gate, 1980: hrwage in worksample, N	ours=4964010	target=4964010.0
+PASS	build log gate, 1980: hrwage in worksample, sum of weights	ours=99280200.0	target=99280200.0
+PASS	build log gate, 1980: hrwage 1st percentile	ours=0.5574073791503906	target=.55740738
+PASS	build log gate, 1980: floor replacements	ours=57557	target=57557.0
+PASS	build log gate, 2008: records	ours=3000657	target=3000657.0
+PASS	build log gate, 2008: persons without occ1990ddgg	ours=1222074	target=1222074.0
+PASS	build log gate, 2008: rows of the grouping file unused	ours=7	target=7.0
+PASS	build log gate, 2008: worksample	ours=1504132	target=1504132.0
+PASS	build log gate, 2008: earnsample set to 0	ours=1373584	target=1373584.0
+PASS	build log gate, 2008: incwage 999999 set to missing	ours=607166	target=607166.0
+PASS	build log gate, 2008: hrwage missing when generated	ours=1394637	target=1394637.0
+PASS	build log gate, 2008: hrwage capped	ours=9301	target=9301.0
+PASS	build log gate, 2008: hrwage set missing (earnsample 0)	ours=175425	target=175425.0
+PASS	build log gate, 2008: hrwage in worksample, N	ours=1351933	target=1351933.0
+PASS	build log gate, 2008: hrwage in worksample, sum of weights	ours=141816314.0	target=141816314.0
+PASS	build log gate, 2008: hrwage 1st percentile	ours=2.254901885986328	target=2.2549019
+PASS	build log gate, 2008: floor replacements	ours=16076	target=16076.0
+PASS	build log gate, DOT: records	ours=60441	target=60441.0
+PASS	build log gate, DOT: job zone 1	ours=16771	target=16771.0
+PASS	build log gate, DOT: job zone 2	ours=10082	target=10082.0
+PASS	build log gate, DOT: job zone 3	ours=8501	target=8501.0
+PASS	build log gate, DOT: job zone 4	ours=11495	target=11495.0
+PASS	build log gate, DOT: job zone 5	ours=13592	target=13592.0
+PASS	build log gate, DOT: complexity changed, letter D	ours=11167	target=11167.0
+PASS	build log gate, DOT: complexity changed, letter F	ours=855	target=855.0
+PASS	build log gate, DOT: complexity changed, letter I	ours=6132	target=6132.0
+PASS	build log gate, DOT: complexity changed, letter J	ours=17659	target=17659.0
+PASS	build log gate, DOT: complexity changed, letter M	ours=17733	target=17733.0
+PASS	build log gate, DOT: complexity changed, letter P	ours=25601	target=25601.0
+PASS	build log gate, DOT: complexity changed, letter R	ours=12545	target=12545.0
+PASS	build log gate, DOT: complexity changed, letter S	ours=0	target=0.0
+PASS	build log gate, DOT: complexity changed, letter T	ours=23346	target=23346.0
+PASS	build log gate, DOT: complexity changed, letter V	ours=0	target=0.0
+PASS	build log gate, DOT: records without a 1970 crosswalk match	ours=0	target=0.0
+PASS	build log gate, DOT: records without occ1990ddgg	ours=0	target=0.0
+PASS	every gate read from the build log was computed	ours=44	target=44
+PASS	same occupation-year cells as census_cells_all	ours=516	target=516
+PASS	cells: hours, occupation-years that agree (relative gap < 1e-9)	ours=516	target=516
+   largest gap hours: 0
+PASS	cells: share_hours, occupation-years that agree (gap < 0.000005)	ours=516	target=516
+   largest gap share_hours: 4.77e-07
+PASS	cells: log_real_wkwage, occupation-years that agree (gap < 0.000005)	ours=516	target=516
+   largest gap log_real_wkwage: 0
+PASS	same occupations as dot_tasks (all==1)	ours=258	target=258
+PASS	cells: DOT trainmons, occupations that agree (gap < 0.000005)	ours=258	target=258
+   largest gap trainmons: 0
+PASS	cells: DOT complexity, occupations that agree (gap < 0.000005)	ours=258	target=258
+   largest gap complexity: 0
+PASS	cells: DOT cell size (sum of weights) equal	ours=0	target=0
+PASS	same occupations as ddtasks_alm_offshore	ours=258	target=258
+PASS	cells: task_abstract (published scores, mean by group), largest gap < 0.000005	ours=0	target=0
+PASS	cells: task_routine (published scores, mean by group), largest gap < 0.000005	ours=0	target=0
+PASS	cells: task_manual (published scores, mean by group), largest gap < 0.000005	ours=0	target=0
+PASS	cells: task_offshorability (published scores, mean by group), largest gap < 0.000005	ours=0	target=0
+PASS	N of occupations in 1980	ours=258	target=258
+PASS	MAIN Table 4 col (1) log wage coefficient rounds to printed	ours=-10.329923	target=-10.3
+PASS	MAIN Table 4 col (1) log wage s.e. rounds to printed	ours=2.692663	target=2.69
+PASS	MAIN Table 4 col (5) log wage coefficient rounds to printed	ours=-3.716900	target=-3.72
+PASS	MAIN Table 4 col (5) log wage s.e. rounds to printed	ours=3.399429	target=3.40
+PASS	N = 258 in all 19 regressions of Tables 3 and 4	ours=258	target=258
+PASS	Table 4, every printed cell rounds to printed digits	ours=119 of 119	target=119
+PASS	Table 3, every printed cell rounds to printed digits	ours=68 of 68	target=68
+PASS	authors' analysis log col (1) lw coefficient to its last digit	ours=-10.32992	target=-10.32992
+PASS	authors' analysis log col (1) lw s.e. to its last digit	ours=2.692663	target=2.692663
+PASS	authors' analysis log col (1) lw2 coefficient to its last digit	ours=0.8274661	target=.8274661
+PASS	authors' analysis log col (1) lw2 s.e. to its last digit	ours=0.2156116	target=.2156116
+PASS	authors' analysis log col (1) _cons coefficient to its last digit	ours=32.33794	target=32.33794
+PASS	authors' analysis log col (1) _cons s.e. to its last digit	ours=8.381631	target=8.381631
+PASS	authors' analysis log col (5) trainmons coefficient to its last digit	ours=-0.01782097	target=-.017821
+PASS	authors' analysis log col (5) trainmons s.e. to its last digit	ours=0.01175866	target=.0117587
+PASS	authors' analysis log col (5) trainmons2 coefficient to its last digit	ours=0.02041974	target=.0204197
+PASS	authors' analysis log col (5) trainmons2 s.e. to its last digit	ours=0.01182879	target=.0118288
+PASS	authors' analysis log col (5) complexity coefficient to its last digit	ours=0.1993429	target=.1993429
+PASS	authors' analysis log col (5) complexity s.e. to its last digit	ours=0.05019367	target=.0501937
+PASS	authors' analysis log col (5) lw coefficient to its last digit	ours=-3.7169	target=-3.7169
+PASS	authors' analysis log col (5) lw s.e. to its last digit	ours=3.399429	target=3.399429
+PASS	authors' analysis log col (5) lw2 coefficient to its last digit	ours=0.2943312	target=.2943312
+PASS	authors' analysis log col (5) lw2 s.e. to its last digit	ours=0.2723446	target=.2723446
+PASS	authors' analysis log col (5) _cons coefficient to its last digit	ours=12.18266	target=12.18266
+PASS	authors' analysis log col (5) _cons s.e. to its last digit	ours=10.52406	target=10.52406
+PASS	MUST FAIL: hours over everyone with an occupation (no worksample) fails the hours cell check	ours=0.26	target=>= 1e-9
+PASS	MUST FAIL: no floor at the 1st percentile fails the log wage cell check	ours=0.045	target=>= 0.000005
+PASS	MUST FAIL: a missing svp left missing (not zone 5) fails the trainmons cell check	ours=31.1	target=>= 0.000005
+PASS	MUST FAIL: planted error (one occupation's 1980 hours doubled) fails the hours cell check	ours=1	target=>= 1e-9
+PASS	MUST FAIL: unweighted regression on our cells fails the main gate	ours=-8.635 (2.847); -3.963 (3.372)	target=gate fails

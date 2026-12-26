@@ -1,0 +1,2 @@
+Tier 2 (cells built from the raw files). Table 4 col (1) log wage: -10.3299 (2.6927); printed -10.3 (2.69)
+Tier 2 (cells built from the raw files). Table 4 col (5) log wage: -3.7169 (3.3994); printed -3.72 (3.40)

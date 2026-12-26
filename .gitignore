@@ -7,3 +7,4 @@ __pycache__/
 *.csv
 inputs/targets/
 .DS_Store
+improved/out/private/
